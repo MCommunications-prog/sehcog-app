@@ -427,10 +427,10 @@ section>.sec-head h2,section>h2{font-size:22px;text-transform:uppercase;letter-s
   <div class="card">
     <div class="cal-nav"><button id="pm" aria-label="Mes anterior">‹</button><h3 id="ml"></h3><button id="nm" aria-label="Mes siguiente">›</button></div>
     <div class="cal" id="cal"></div>
-    <div class="legend"><span><i style="background:rgba(255,255,255,.3)"></i>Evento con registro</span><span><i style="background:var(--gold)"></i>Registrado</span><span><i style="background:transparent;border:2px solid #7FB2FF;border-radius:50%"></i>Actividad</span></div>
+    <div class="legend"><span><i style="background:rgba(255,255,255,.3)"></i>Evento</span><span><i style="background:var(--gold)"></i>Registrado</span><span><i style="background:transparent;border:2px solid #7FB2FF;border-radius:50%"></i>Actividad</span></div>
     <div id="dayList" class="grid" style="margin-top:12px;gap:8px"></div>
   </div>
-  <h2>Eventos con registro</h2>
+  <h2>Próximos eventos</h2>
   <div class="grid c2" id="evList"></div>
   <div class="sec-head"><h2>Calendario 2027 completo</h2><a class="link" href="https://www.sehcog.org/calendario-2027" target="_blank" rel="noopener">PDF ›</a></div>
   <div class="chips" id="catChips"></div>
@@ -560,7 +560,7 @@ section>.sec-head h2,section>h2{font-size:22px;text-transform:uppercase;letter-s
     <div class="ft">Iglesia de Dios · Región Sureste Hispana · Validez de 2 años</div>
   </div>
   <button class="btn gold wide" id="orderId">Pedir mi ID Ministerial impreso · $20</button>
-  <div class="sec-head"><h2>Mis boletos</h2><button class="link" data-go="eventos">Registrarme</button></div>
+  <div class="sec-head"><h2>Mis boletos</h2><button class="link" data-go="eventos">Ver eventos</button></div>
   <div class="grid c2" id="myTickets"></div>
   <div class="sec-head"><h2>Mis pedidos</h2><button class="link" data-go="tienda">Tienda</button></div>
   <div class="grid c2" id="myOrders"></div>
@@ -735,8 +735,7 @@ const EVENTS=[
  {id:"celebra27",y:2027,m:5,d:5,len:1,t:"Celebraciones 2027",w:"Zonas 4 y 5: 5 de junio · Zona 1: 12 de junio · Zona 2: 19 de junio · Zona 3: 26 de junio",l:"Por zonas",u:CAL,cv:"cumbre",img:"t_celebra"},
  {id:"campj27",y:2027,m:6,d:12,len:5,t:"Campamento de Jóvenes 2027",w:"12 al 16 de julio de 2027",l:"Tifton, GA",u:"https://www.sehcog.org/juventud",cv:"juventud",img:"t_campj"},
  {id:"kids27",y:2027,m:6,d:19,len:4,t:"Kids Camp 2027",w:"19 al 22 de julio de 2027",l:"Lugar por anunciar",u:"https://www.sehcog.org/ministerio-infantil",cv:"infantil",img:"t_kids"},
- {id:"asambleag27",y:2027,m:6,d:27,len:5,t:"Asamblea General 2027",w:"27 al 31 de julio de 2027",l:"Iglesia de Dios · Asamblea Internacional",u:"https://churchofgod.org/",cv:"cumbre",img:"t_asamblea"},
- {id:"nacional27",y:2027,m:6,d:29,len:3,t:"Congreso Nacional 2027",w:"29 al 31 de julio de 2027",l:"Dallas, TX",u:"https://churchofgod.org/",cv:"cumbre",img:"t_nacional"},
+ {id:"asambleag27",y:2027,m:6,d:27,len:5,t:"Asamblea General 2027",w:"27 al 31 de julio de 2027",l:"Iglesia de Dios · Asamblea Internacional",u:"https://churchofgod.org/",cv:"cumbre",img:"t_asamblea"}, 
  {id:"hombres27",y:2027,m:8,d:23,len:3,t:"Campamento de Hombres 2027",w:"23 al 25 de septiembre de 2027",l:"Lugar por anunciar",u:"https://www.sehcog.org/campamento-hombres",cv:"hombres",img:"t_hombres"},
  {id:"asamblea27",y:2027,m:9,d:22,len:2,t:"Asamblea Ministerial 2027",w:"22 y 23 de octubre de 2027",l:"Lugar por anunciar",u:CAL,cv:"cumbre"},
  {id:"winter27",y:2027,m:10,d:5,len:2,t:"Winter Fest 2027",w:"5 y 6 de noviembre de 2027",l:"Lugar por anunciar",u:"https://www.sehcog.org/juventud",cv:"juventud"},
@@ -749,7 +748,7 @@ const AG=[[0,1,1,"FER","Año Nuevo · oficina cerrada"],[0,8,9,"EDU","MIP · Sem
  [3,2,3,"EDU","MIP · Seminario 7"],[3,22,24,"MM","Congreso de la Mujer · Orlando"],[3,30,30,"EDU","MIP · Seminario 8"],
  [4,1,1,"EDU","MIP · Seminario 8"],[4,9,9,"NAC","Día de las Madres"],[4,14,15,"EDU","MIP Commissioning · Cleveland, TN"],[4,15,15,"EVAN","Congreso de Evangelismo · Tampa"],[4,16,16,"RSEH","Pentecostés"],[4,31,31,"FER","Memorial Day · oficina cerrada"],
  [5,5,5,"RSEH","Celebración por Zonas · Zonas 4 y 5"],[5,12,12,"RSEH","Celebración por Zonas · Zona 1"],[5,19,19,"RSEH","Celebración por Zonas · Zona 2"],[5,20,20,"NAC","Día de los Padres"],[5,26,26,"RSEH","Celebración por Zonas · Zona 3"],
- [6,5,5,"FER","Independence Day · oficina cerrada"],[6,12,16,"SEHYOUTH","Campamento de Jóvenes · Tifton, GA"],[6,19,22,"KM","Kids Camp"],[6,27,31,"COG","Asamblea General"],[6,29,31,"COG","Congreso Nacional Hispano · Dallas, TX"],
+ [6,5,5,"FER","Independence Day · oficina cerrada"],[6,12,16,"SEHYOUTH","Campamento de Jóvenes · Tifton, GA"],[6,19,22,"KM","Kids Camp"],[6,27,31,"COG","Asamblea General"],
  [7,4,4,"RSEH","Reunión presencial del Consejo Regional"],[7,16,22,"COG","Semana de Oración"],[7,19,19,"COG","Aniversario de la Iglesia de Dios"],[7,28,28,"EDU","Orientación CAMS y MIP"],
  [8,6,6,"FER","Labor Day · oficina cerrada"],[8,23,25,"MH","Campamento de Hombres"],
  [9,2,2,"EDU","CAMS / MIP · Seminario 1"],[9,6,6,"RSEH","Reunión híbrida del Consejo Regional"],[9,22,23,"RSEH","Asamblea Ministerial"],
@@ -799,11 +798,11 @@ function heroBg(){let a=`<defs><linearGradient id="hg" x1="0" y1="0" x2="1" y2="
 function paintHero(){const today=new Date();const e=EVENTS.find(x=>new Date(x.y,x.m,x.d+x.len)>today)||EVENTS[0];const days=Math.max(0,Math.ceil((new Date(e.y,e.m,e.d)-today)/864e5));const r=regs[e.id];
  $("#hero").innerHTML=`${e.img?`<img class="poster" src="${IMG[e.fl||e.img]}" alt="${e.t}">`:`<svg class="sc" viewBox="0 0 400 380" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">${heroBg()}</svg>`}<div class="tx"><span class="kick">Próximo evento</span><h2>${e.t}</h2><div class="muted">${e.w}<br>${e.l}</div>${e.sp?`<div class="small"><b style="color:#fff">Conferencistas:</b> ${e.sp}</div>`:""}
  <div class="row">
- ${r?`<button class="btn gold" data-ticket="${e.id}">Ver mi boleto</button>`:(e.jf?`<a class="btn gold" href="${e.jf}" target="_blank" rel="noopener">Registrarme</a>`:`<button class="btn gold" data-reg="${e.id}">Registrarme</button>`)}<a class="btn line" href="${e.u}" target="_blank" rel="noopener">Leer más</a></div></div>`}
+ ${r?`<button class="btn gold" data-ticket="${e.id}">Ver mi boleto</button>`:(e.jf?`<a class="btn gold" href="${e.jf}" target="_blank" rel="noopener">Registrarme</a>`:`<span style="flex:1;display:flex;align-items:center;justify-content:center;font-size:13px;letter-spacing:.02em;color:rgba(255,255,255,.7)">Pronto más información</span>`)}<a class="btn line" href="${e.u}" target="_blank" rel="noopener">Leer más</a></div></div>`}
 
 /* events */
 const cvr=e=>e.img?`<img src="${IMG[e.img]}" alt="${e.t}" loading="lazy">`:svgCover(e.cv);
-function evCard(e){const r=regs[e.id];return `<div class="card ev"><div class="cv">${cvr(e)}<div class="date"><b>${e.d}</b><span>${MES[e.m]}</span></div></div><div class="bd"><h3>${e.t}</h3><div class="meta">${e.w}<br>${e.l}</div>${r?`<span class="pill">Registrado · ${r.code}</span>`:""}<div class="acts">${r?`<button class="btn gold" data-ticket="${e.id}">Ver boleto</button>`:(e.jf?`<a class="btn gold" href="${e.jf}" target="_blank" rel="noopener">Registrarme</a>`:`<button class="btn gold" data-reg="${e.id}">Registrarme</button>`)}<a class="btn line" href="${e.u}" target="_blank" rel="noopener">Leer más</a></div></div></div>`}
+function evCard(e){const r=regs[e.id];return `<div class="card ev"><div class="cv">${cvr(e)}<div class="date"><b>${e.d}</b><span>${MES[e.m]}</span></div></div><div class="bd"><h3>${e.t}</h3><div class="meta">${e.w}<br>${e.l}</div>${r?`<span class="pill">Registrado · ${r.code}</span>`:""}<div class="acts">${r?`<button class="btn gold" data-ticket="${e.id}">Ver boleto</button>`:(e.jf?`<a class="btn gold" href="${e.jf}" target="_blank" rel="noopener">Registrarme</a>`:`<span style="flex:1;display:flex;align-items:center;justify-content:center;font-size:13px;letter-spacing:.02em;color:rgba(255,255,255,.7)">Pronto más información</span>`)}<a class="btn line" href="${e.u}" target="_blank" rel="noopener">Leer más</a></div></div></div>`}
 function paintEvents(){const up=EVENTS.filter(e=>new Date(e.y,e.m,e.d+e.len)>new Date());$("#evScroll").innerHTML=up.slice(1,7).map(evCard).join("");$("#evList").innerHTML=up.map(evCard).join("");paintCal();paintAgenda();paintHero()}
 $("#recaps").innerHTML=RECAPS.map(([t,id,cv,im])=>`<a class="card ev" href="${id?YTW(id):"https://www.sehcog.org/campamento-hombres"}" target="_blank" rel="noopener" style="text-decoration:none"><div class="cv">${im?`<img src="${IMG[im]}" alt="${t}" loading="lazy">`:svgCover(cv)}</div><div class="bd"><h3>${t}</h3><span class="link">${id?"RECAP ›":"Ver en sehcog.org ›"}</span></div></a>`).join("");
 const T0=new Date();let cy=T0.getFullYear()===2027?2027:2027,cm=T0.getFullYear()===2027?T0.getMonth():0,sel=null,catF="Todas";
@@ -820,7 +819,7 @@ function paintDay(){if(!sel){$("#dayList").innerHTML=`<p class="small" style="ma
  const as=agOn(cm,sel);$("#dayList").innerHTML=`<b>${sel} de ${MESL[cm].toLowerCase()}</b>`+(as.length?as.map(agRow).join(""):`<p class="small" style="margin:0">Sin actividades este día.</p>`)}
 const dRange=a=>a[1]===a[2]?`${a[1]}`:`${a[1]}–${a[2]}`;
 const evFor=a=>EVENTS.find(e=>e.m===a[0]&&e.d===a[1]&&a[3]!=="RSEH"||e.m===a[0]&&e.d===a[1]&&e.len===a[2]-a[1]+1);
-function agRow(a){const e=evFor(a),c=CATS[a[3]];return `<div class="ag"><div class="dd">${dRange(a)} <span class="small">${MES[a[0]].toLowerCase()}</span></div><div class="tt"><span class="ct" style="color:${c[1]}">${c[0]}</span><b style="font-weight:600">${a[4]}</b>${e?(regs[e.id]?`<button class="pill rg" data-ticket="${e.id}" style="border:0;cursor:pointer">Registrado · ver boleto</button>`:(e.jf?`<a class="link rg" href="${e.jf}" target="_blank" rel="noopener">Registrarme ›</a>`:`<button class="link rg" data-reg="${e.id}">Registrarme ›</button>`)):""}</div></div>`}
+function agRow(a){const e=evFor(a),c=CATS[a[3]];return `<div class="ag"><div class="dd">${dRange(a)} <span class="small">${MES[a[0]].toLowerCase()}</span></div><div class="tt"><span class="ct" style="color:${c[1]}">${c[0]}</span><b style="font-weight:600">${a[4]}</b>${e?(regs[e.id]?`<button class="pill rg" data-ticket="${e.id}" style="border:0;cursor:pointer">Registrado · ver boleto</button>`:(e.jf?`<a class="link rg" href="${e.jf}" target="_blank" rel="noopener">Registrarme ›</a>`:`<span class="small" style="opacity:.8">Pronto más información</span>`)):""}</div></div>`}
 function paintAgenda(){let o="";for(let m=0;m<12;m++){const all=AG.filter(a=>a[0]===m&&(catF==="Todas"||a[3]===catF));const cl=all.filter(a=>a[3]==="CLAMOR");const as=catF==="Todas"?all.filter(a=>a[3]!=="CLAMOR"):all;if(catF==="Todas"&&cl.length)as.unshift([m,cl[0][1],cl[0][1],"CLAMOR",`Todos los lunes (${cl.map(a=>a[1]).join(", ")}) · 12:00 a 2:00 p.m. · Oficina regional`]);if(!as.length)continue;
  o+=`<div class="ag-m">${MESL[m]} 2027${MONTHNOTE[m]?`<span>${MONTHNOTE[m]}</span>`:""}</div>`+as.map(agRow).join("")}$("#agenda").innerHTML=o||'<p class="small">Sin actividades.</p>'}
 $("#catChips").innerHTML=["Todas",...Object.keys(CATS)].map(k=>`<button data-cat="${k}" class="${k===catF?"on":""}">${k==="Todas"?"Todas":CATS[k][0]}</button>`).join("");
@@ -957,7 +956,7 @@ paintMin();
 
 /* Biblioteca */
 const LIB=[["Logos","Logo Región Sureste Hispana","PNG","rseh"],["Logos","Isotipo ID 2033","PNG","iso"],["Logos","Logo Ministerio de la Mujer","PNG","mujerlogo"],["Logos","Logo RSEH Kids","PNG","kidslogo"],["Logos","Logo SEH Youth","PNG","sehyouth"],
- ["Eventos 2027","Cumbre 2027","Flyer","cumbre27"],["Eventos 2027","Asamblea General","Teaser 16:9","t_asamblea"],["Eventos 2027","Congreso Nacional","Teaser 16:9","t_nacional"],["Eventos 2027","Celebraciones por zonas","Teaser 16:9","t_celebra"],["Eventos 2027","Congreso de la Mujer","Teaser 16:9","t_mujer"],["Eventos 2027","Campamento de Hombres","Teaser 16:9","t_hombres"],["Eventos 2027","RSEH Kids","Teaser 16:9","t_kids"],["Eventos 2027","Campamento de Jóvenes","Teaser 16:9","t_campj"],["Eventos 2027","Jóvenes Adultos","Teaser 16:9","t_jovad"]];
+ ["Eventos 2027","Cumbre 2027","Flyer","cumbre27"],["Eventos 2027","Asamblea General","Teaser 16:9","t_asamblea"],["Eventos 2027","Celebraciones por zonas","Teaser 16:9","t_celebra"],["Eventos 2027","Congreso de la Mujer","Teaser 16:9","t_mujer"],["Eventos 2027","Campamento de Hombres","Teaser 16:9","t_hombres"],["Eventos 2027","RSEH Kids","Teaser 16:9","t_kids"],["Eventos 2027","Campamento de Jóvenes","Teaser 16:9","t_campj"],["Eventos 2027","Jóvenes Adultos","Teaser 16:9","t_jovad"]];
 let libCat="Todos";
 function paintLib(){const cats=["Todos",...new Set(LIB.map(l=>l[0]))];
  $("#libChips").innerHTML=cats.map(c=>`<button class="${c===libCat?"on":""}" data-lc="${c}">${c}</button>`).join("");
@@ -1098,7 +1097,7 @@ document.addEventListener("click",e=>{const c=e.target.closest("[data-fq]");if(c
 
 /* navegación */
 addEventListener("hashchange",()=>{if(location.hash==="#avisos")setTimeout(()=>{read=NEWS.map(n=>n.id);st.set("read",read);paintNews()},1500)});
-const V={inicio:null,ministros:["Pastores y Ministros","Área exclusiva"],biblioteca:["Biblioteca","Recursos para la iglesia"],oracion:["Clamor Regional","Lunes de 12 a 2 p.m. · Deja tu petición"],avisos:["Avisos","De la oficina regional"],iglesias:["Buscar iglesia","Iglesias de la región"],eventos:["Eventos","Calendario y registro"],reportar:["Reportar","Reportes y pagos en línea"],ministerios:["Ministerios","Conozca nuestros ministerios"],areas:["Pilares Estratégicos","ID 2033 · Una Iglesia Movilizada"],mas:["Más",""],id:["Perfil ministerial","Mi ID, boletos y pedidos"],ofrenda:["Ofrenda","Formas de ofrendar"],videos:["Todos los videos","Recaps y asambleas"],tienda:["Tienda Regional RSEH","Pide desde la app"],liderazgo:["Quiénes somos","Liderazgo regional"],mision:["Misión y Visión","Quiénes somos"],fe:["Declaración de Fe","Nosotros creemos"]};
+const V={inicio:null,ministros:["Pastores y Ministros","Área exclusiva"],biblioteca:["Biblioteca","Recursos para la iglesia"],oracion:["Clamor Regional","Lunes de 12 a 2 p.m. · Deja tu petición"],avisos:["Avisos","De la oficina regional"],iglesias:["Buscar iglesia","Iglesias de la región"],eventos:["Eventos","Calendario de eventos"],reportar:["Reportar","Reportes y pagos en línea"],ministerios:["Ministerios","Conozca nuestros ministerios"],areas:["Pilares Estratégicos","ID 2033 · Una Iglesia Movilizada"],mas:["Más",""],id:["Perfil ministerial","Mi ID, boletos y pedidos"],ofrenda:["Ofrenda","Formas de ofrendar"],videos:["Todos los videos","Recaps y asambleas"],tienda:["Tienda Regional RSEH","Pide desde la app"],liderazgo:["Quiénes somos","Liderazgo regional"],mision:["Misión y Visión","Quiénes somos"],fe:["Declaración de Fe","Nosotros creemos"]};
 const TAB={ministros:"inicio",biblioteca:"inicio",oracion:"inicio",avisos:"inicio",id:"inicio",iglesias:"mas",ministerios:"mas",areas:"mas",videos:"mas",tienda:"mas",liderazgo:"mas",mision:"mas",fe:"mas"};
 const MAIN=["inicio","eventos","reportar","ofrenda","mas"];
 function go(v){if(!(v in V))v="inicio";document.querySelectorAll("[data-view]").forEach(s=>s.hidden=s.dataset.view!==v);
