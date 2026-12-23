@@ -393,6 +393,7 @@ input:disabled,select:disabled{background:var(--card2);color:var(--muted)}
 .progress{background:var(--line)}
 .cal .d.ev{background:var(--card2)}
 #bot .bh .x{color:var(--ink)}
+.tiles .moreh{grid-column:1/-1;padding:14px 18px 6px;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);background:var(--card2)}
 </style>
 </head>
 <body>
@@ -412,22 +413,19 @@ input:disabled,select:disabled{background:var(--card2);color:var(--muted)}
 <section data-view="inicio">
   <div class="card" id="saludo" style="padding:0;overflow:hidden;position:relative"><img id="salImg" src="" alt="Feliz Navidad y bendecido año 2027 de parte de los Drs. Otoniel y Xiomara Collins" style="width:100%;display:block;aspect-ratio:1600/1088;object-fit:cover">
     <div class="seg" role="group" aria-label="Idioma del saludo"><button class="on" data-sal="es">ES</button><button data-sal="en">EN</button></div></div>
-  <div class="card" id="homeAcct"><b>Entra a tu cuenta</b><p class="small" style="margin:4px 0 10px">Pastores y ministros entran con su número de credencial. Los demás, con su correo.</p><div class="guide2"><button class="btn gold" data-go="ministros">Soy ministro</button><button class="btn line" data-go="registro">Registrarme</button></div></div>
+  <div class="card" id="homeAcct" hidden style="display:none"><b>Entra a tu cuenta</b><p class="small" style="margin:4px 0 10px">Pastores y ministros entran con su número de credencial. Los demás, con su correo.</p><div class="guide2"><button class="btn gold" data-go="ministros">Soy ministro</button><button class="btn line" data-go="registro">Registrarme</button></div></div>
   <div class="hero" id="hero"></div>
 
-  <div class="sec-head"><h2>Próximos eventos</h2></div>
-  <div class="scroller" id="evScroll"></div>
+  <div class="scroller" id="evScroll" hidden style="display:none"></div>
 
   <div class="sec-head"><h2>Accesos rápidos</h2></div>
   <nav class="card qlist" aria-label="Accesos rápidos">
-    <a href="https://lookup.coghq.org/report/minister/login.php" target="_blank" rel="noopener"><b>Reporte ministerial</b><span>Llénalo del 1 al 5 de cada mes</span></a>
-    <a href="https://lookup.coghq.org/report/church/login.php" target="_blank" rel="noopener"><b>Reporte de la iglesia local</b><span>Para pastores y tesoreros</span></a>
-    <a href="https://engage.suran.com/sehcog/s/give/gift/diezmosreportes" target="_blank" rel="noopener"><b>Diezmos y reportes mensuales</b><span>Pago en línea con tarjeta o banco</span></a>
-    <button data-go="ministros"><b>Área de pastores y ministros</b><span>Credencial, ruta ministerial y avisos</span></button>
-    <button data-go="biblioteca"><b>Biblioteca</b><span>Logos, materiales y recursos gratuitos</span></button>
+    <button data-go="reportar"><b>Reportar</b><span>Reporte ministerial y de la iglesia, del 1 al 5 de cada mes</span></button>
+    <button data-go="iglesias"><b>Buscar iglesia</b><span>Todas las iglesias de la Región</span></button>
+    <button data-go="ofrenda"><b>Ofrendar</b><span>Ofrenda a la Región en línea</span></button>
+    <button data-go="oracion"><b>Oración y Clamor Regional</b><span>Deja tu petición · Lunes de 12 a 2 p.m.</span></button>
   </nav>
-  <div class="card" style="border-color:var(--gold)"><span class="kick">Clamor Regional</span><h3 style="margin:4px 0">Todos los lunes · 12:00 a 2:00 p.m.</h3><div class="small">Oficina regional · 7712 E Chelsea St, Tampa, FL 33610</div><div class="guide2"><button class="btn gold" data-go="oracion">Dejar mi petición</button><a class="btn line" href="https://www.google.com/maps/search/?api=1&query=7712+E+Chelsea+St+Tampa+FL+33610" target="_blank" rel="noopener">Cómo llegar</a></div></div>
-
+  
   <svg id="ring" hidden></svg><span id="repMonthH" hidden></span><span id="repTxt" hidden></span>
 
   <div class="card verse"><p class="kick">Versículo del día</p><blockquote id="vdTxt"></blockquote><div class="vfoot"><b id="vdRef"></b><a id="vdLnk" href="#" target="_blank" rel="noopener">Leer el capítulo ›</a></div><p class="vcopy">Reina-Valera 1960 © Sociedades Bíblicas en América Latina, 1960. Renovado © Sociedades Bíblicas Unidas, 1988. Utilizado con permiso.</p></div>
@@ -509,13 +507,13 @@ input:disabled,select:disabled{background:var(--card2);color:var(--muted)}
 
 <!-- MÁS -->
 <section data-view="mas" hidden>
-  <form class="card hsearch" id="hsearch" role="search">
+  <form class="card hsearch" id="hsearch" role="search" hidden style="display:none">
     <h3>BUSCAR IGLESIA</h3>
     <div class="small">Todas las iglesias de la región: pastor, dirección y teléfono.</div>
     <div class="hs-row"><input id="hq" type="search" placeholder="Iglesia, ciudad o pastor" aria-label="Buscar iglesia"><button class="btn gold" type="submit">Buscar</button></div>
   </form>
   <div class="tiles" id="moreTiles"></div>
-  <div class="card foot" id="contact2"></div>
+  <div id="contact2" hidden></div>
   <div class="card foot" id="contact"></div>
 </section>
 
@@ -544,6 +542,7 @@ input:disabled,select:disabled{background:var(--card2);color:var(--muted)}
 
 <!-- MISIÓN -->
 <section data-view="mision" hidden>
+  <button class="card rowl" data-go="fe" style="text-align:left"><span class="tx"><b>Declaración de Fe</b><span>Lo que creemos como Iglesia de Dios</span></span></button>
   <div class="hero" style="min-height:300px"><svg class="sc" viewBox="0 0 400 380" preserveAspectRatio="xMaxYMin slice" aria-hidden="true" id="globe"></svg><div class="tx"><span class="tag">Visión</span><h2 style="font-size:clamp(26px,5vw,36px)">Extender globalmente el evangelio de Jesucristo en el Espíritu y poder del Pentecostés.</h2></div></div>
   <div class="card"><span class="tag out">Misión</span><p style="margin:10px 0 0">Una iglesia llena del Espíritu Santo, comprometida con la Palabra de Dios, que evangeliza, discipula, planta iglesias y desarrolla integralmente a las familias y a sus ministros.</p><p class="small" style="margin:6px 0 0">Resumen. Texto completo en sehcog.org.</p></div>
   <div class="card"><span class="tag out">Estrategia</span><div class="quote" style="margin-top:10px"><p>La formación y multiplicación de líderes visionarios y creativos.</p><span class="small">2 Timoteo 2:2</span></div></div>
@@ -726,6 +725,13 @@ input:disabled,select:disabled{background:var(--card2);color:var(--muted)}
   <p class="small" style="margin:0">Logos oficiales y materiales de cada evento, listos para descargar y usar en tu iglesia.</p>
   <div class="chips" id="libChips"></div>
   <div class="lib" id="libList"></div>
+  <h2>En sehcog.org</h2>
+  <nav class="card qlist" aria-label="Documentos en sehcog.org">
+    <a href="https://www.sehcog.org/comunicados-especiales" target="_blank" rel="noopener"><b>Comunicados especiales</b><span>De la oficina regional</span></a>
+    <a href="https://www.sehcog.org/calendario-2027" target="_blank" rel="noopener"><b>Calendario 2027</b><span>Digital y para descargar</span></a>
+    <a href="https://www.sehcog.org/materiales-para-descargar" target="_blank" rel="noopener"><b>Materiales para descargar</b><span>Formularios y documentos</span></a>
+    <a href="https://www.sehcog.org/recursos" target="_blank" rel="noopener"><b>Logos y recursos de marca</b><span>Archivos oficiales</span></a>
+  </nav>
   <div class="card rlist">
     <a href="https://www.sehcog.org/materiales-para-descargar" target="_blank" rel="noopener">- Materiales para Descargar (formularios y documentos)</a>
     <a href="https://www.sehcog.org/comunicados-especiales" target="_blank" rel="noopener">- Comunicados especiales</a>
@@ -969,12 +975,15 @@ $("#vidScroll").innerHTML=VIDEOS.filter(v=>v[3]).map(vCard).join("")+`<div class
 const SOC=[["Facebook","https://www.facebook.com/sehcog",'<path d="M14 8h3V4h-3c-2.8 0-4 1.8-4 4.5V11H7v4h3v7h4v-7h3l1-4h-4V8.8c0-.5.3-.8 1-.8z"/>'],["Instagram","https://www.instagram.com/sehcog/",'<path d="M7 3h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4zm5 5a4 4 0 1 0 0 8 4 4 0 0 0 0-8zm5.5-1.8a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zM12 10a2 2 0 1 1 0 4 2 2 0 0 1 0-4z" fill-rule="evenodd"/>'],["YouTube","https://www.youtube.com/channel/UCrSwx_tlcEDWNu79DOBXxhg",'<path d="M22 8.2c-.2-1.5-1-2.5-2.5-2.7C17 5 12 5 12 5s-5 0-7.5.5C3 5.7 2.2 6.7 2 8.2 1.8 9.6 1.8 12 1.8 12s0 2.4.2 3.8c.2 1.5 1 2.5 2.5 2.7C7 19 12 19 12 19s5 0 7.5-.5c1.5-.2 2.3-1.2 2.5-2.7.2-1.4.2-3.8.2-3.8s0-2.4-.2-3.8zM10 15V9l5.2 3z"/>'],["X / Twitter","https://twitter.com/sehcog",'<path d="M4 4h4.5l4 5.5L17 4h3l-6.2 7.3L21 20h-4.5l-4.4-6L7 20H4l6.6-7.7z"/>']];
 const contactHTML=`<img class="office" src="${IMG.oficina}" alt="Oficina regional"><img src="${IMG.rseh}" alt="Iglesia de Dios Región Sureste Hispana" style="height:auto;width:min(260px,70%);border-radius:0"><div><h3>Contáctanos</h3><div class="small">Iglesia de Dios · Región Sureste Hispana</div></div>
  <div class="grid c2" style="gap:10px"><div><b>Oficina regional</b><div class="small">813-626-7500<br>oficina@sehcog.org</div></div><div><b>Enviar correspondencia a</b><div class="small">P.O. Box 11735<br>Tampa, FL 33680</div></div></div>
+ <div class="small">Somos parte de la <a href="https://churchofgod.org/" target="_blank" rel="noopener">Iglesia de Dios (Cleveland, TN)</a>.</div>
  <div class="social">${SOC.map(([n,u,p])=>`<a href="${u}" target="_blank" rel="noopener" aria-label="${n}"><svg viewBox="0 0 24 24">${p}</svg></a>`).join("")}</div>`;
 $("#contact").innerHTML=contactHTML;$("#contact2").innerHTML=contactHTML;$("#contact3").innerHTML=contactHTML;$("#rsehRep").src=IMG.rseh;
 
 /* más (mirrors sehcog.org menu) */
-const MORE=[["users","Liderazgo","Quiénes somos","liderazgo"],["target","Misión y Visión","Valores y estrategia","mision"],["book","Declaración de Fe","Nosotros creemos","fe"],["star","Pilares Estratégicos","ID 2033 · cuatro pilares","areas"],["heart","Ministerios","Mujer, Hombres, Juventud, Infantil","ministerios"],["bag","Tienda Regional RSEH","ID Ministerial, camisas y libros","tienda"],["id","Mi perfil ministerial","ID, boletos y pedidos","id"],["pin","Buscar iglesia","Todas las iglesias de la región","iglesias"],["id","Área de Pastores y Ministros","Exclusivo con credencial","ministros"],["book","Biblioteca","Materiales y recursos gratuitos","biblioteca"],["play","Videos","Recaps y asambleas","videos"],["bell","Avisos","De la oficina regional","avisos"],["mega","Comunicados","Comunicados especiales","https://www.sehcog.org/comunicados-especiales"],["cal","Calendario 2027","Digital y para descargar","https://www.sehcog.org/calendario-2027"],["down","Materiales para Descargar","Formularios y documentos","https://www.sehcog.org/materiales-para-descargar"],["img","Logos","Recursos de marca","https://www.sehcog.org/recursos"],["heart","Clamor Regional y oración","Lunes de 12 a 2 p.m. · Deja tu petición","oracion"],["globe","Church of God","Cleveland, TN","https://churchofgod.org/"],["users","Mi cuenta","Entra o regístrate","cuenta"],["star","Créditos","Quién hizo esta app","creditos"]];
-$("#moreTiles").innerHTML=MORE.map(([i,t,s,g])=>g.startsWith("http")?`<a class="card tile" href="${g}" target="_blank" rel="noopener">${ic(i)}<b>${t}</b><span>${s}</span></a>`:`<button class="card tile" data-go="${g}">${ic(i)}<b>${t}</b><span>${s}</span></button>`).join("");
+const MORE=[["Nosotros"],["users","Liderazgo","Quiénes somos","liderazgo"],["target","Misión, Visión y Fe","Lo que somos y lo que creemos","mision"],["star","Pilares ID 2033","Los cuatro pilares de la Región","areas"],["heart","Ministerios","Mujer, Hombres, Juventud, Infantil","ministerios"],
+["Servicios"],["pin","Buscar iglesia","Todas las iglesias de la Región","iglesias"],["bag","Tienda Regional","ID Ministerial, camisas y libros","tienda"],["book","Biblioteca","Logos, materiales, comunicados y calendario","biblioteca"],["play","Videos","Región Responde y recaps","videos"],["heart","Oración y Clamor","Deja tu petición · Lunes de 12 a 2 p.m.","oracion"],
+["Mi cuenta"],["id","Mi cuenta","Perfil, área de ministros y registro","cuenta"],["star","Créditos","Quién hizo esta app","creditos"]];
+$("#moreTiles").innerHTML=MORE.map(x=>x.length===1?`<div class="moreh">${x[0]}</div>`:(([i,t,sub,g])=>g.startsWith("http")?`<a class="card tile" href="${g}" target="_blank" rel="noopener">${ic(i)}<b>${t}</b><span>${sub}</span></a>`:`<button class="card tile" data-go="${g}">${ic(i)}<b>${t}</b><span>${sub}</span></button>`)(x)).join("");
 
 /* ministerios, áreas, liderazgo, fe, ofrenda, reportar links */
 $("#minList").innerHTML=MINS.map(m=>`<div class="card min"><div class="cv">${svgCover(m.cv)}</div><div class="bd"><h3>${m.t}</h3><div class="small" style="color:var(--gold)">${m.d}</div><p style="margin:2px 0 6px;font-size:14.5px">${m.x}</p><a class="btn gold" href="${m.u}" target="_blank" rel="noopener">${m.b}</a></div></div>`).join("");
@@ -1074,7 +1083,7 @@ async function loadMe(){const {auth,F,db}=await fb();const u=auth.currentUser;if
  if(d.cn&&!st.get("credNum",""))st.set("credNum",d.cn);
  ME={u,d,cred:cr,pv,ok:d.aprobado===true}}
 function paintAcct(){const u=ME&&ME.u;const who=ME&&ME.cred?ME.cred.n+" "+ME.cred.a:u&&!u.isAnonymous?(ME.d.nombre||u.displayName||u.email):"";
- $("#acctDot").hidden=!who;$("#homeAcct").hidden=!!who;$("#acNow").hidden=!who;if(who){$("#acWho").textContent=who;$("#acSub").textContent=ME.cred?(ME.ok?"Ministro · acceso aprobado":"Ministro · en revisión de la oficina"):"Miembro"}}
+ $("#acctDot").hidden=!who;$("#acNow").hidden=!who;if(who){$("#acWho").textContent=who;$("#acSub").textContent=ME.cred?(ME.ok?"Ministro · acceso aprobado":"Ministro · en revisión de la oficina"):"Miembro"}}
 function selSet(el,v){if(!v)return;if(![...el.options].some(o=>o.value===v||o.text===v))el.add(new Option(v,v));el.value=v}
 const OFI=["name","rank","cred","role","church","dist"];
 const MESEN={Jan:"01",Feb:"02",Mar:"03",Apr:"04",May:"05",Jun:"06",Jul:"07",Aug:"08",Sep:"09",Oct:"10",Nov:"11",Dec:"12"};
