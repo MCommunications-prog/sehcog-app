@@ -366,6 +366,33 @@ section>.sec-head h2,section>h2{font-size:22px;text-transform:uppercase;letter-s
 .rrep.first .rrph{font-size:20px}
 .rrth::after{content:"";position:absolute;right:6px;bottom:6px;width:28px;height:28px;border-radius:50%;background:rgba(0,0,0,.55) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 7l8 5-8 5z' fill='white'/%3E%3C/svg%3E") center/18px no-repeat}
 .rrtx{display:grid;gap:2px}.rrtx b{font-size:15px}.rrtx span{font-size:13px;color:var(--muted)}
+
+/* Tema claro institucional (ID 2033: azul, dorado, blanco) */
+:root{color-scheme:light;--bg:#F3F5F9;--card:#FFFFFF;--card2:#F3F5F9;--line:#DCE3EE;--ink:#0E2A5D;--muted:#5B6B88;--navy:#0E2A5D}
+body{background:var(--bg);color:var(--ink)}
+.card{box-shadow:0 1px 2px rgba(14,42,93,.06)}
+.top,.top *{color:#fff}.top{border-bottom-color:#0B234D}.top .bell{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.2)}
+.top .bell i{color:var(--deep)}
+nav.tabs{border-top-color:#0B234D}nav.tabs a,nav.tabs button{color:#BCC8E2}
+.btn.line{border-color:var(--navy);color:var(--navy)}
+.hero .btn.line,.rhero .btn.line,.idcard .btn.line,.live .btn.line{border-color:rgba(255,255,255,.5);color:#fff}
+input,select,textarea{background:#fff;color:var(--ink);border-color:var(--line)}
+textarea{background:#fff!important;color:var(--ink)!important;border:1px solid var(--line)!important}
+.check label{color:var(--ink)}
+.idcard{background:linear-gradient(140deg,#123B80,#081C40 70%)!important}
+input:disabled,select:disabled{background:var(--card2);color:var(--muted)}
+.rlist a,.libi,.ext,.church .ci b,.rank div.on,.verse blockquote{color:var(--ink)}
+.hero,.hero *{color:#fff}.hero .tag,.hero .btn.gold{color:var(--deep)}
+.rhero{background:linear-gradient(160deg,#081C40,#143A78)!important;border-color:#143A78}.rhero,.rhero *{color:#fff}.idcard,.idcard *{color:#fff}.idcard .ph{color:var(--deep)}
+.ev .cv .date,.ev .cv .date *{color:var(--deep)}
+.sec-head h2,h1,h2,h3{color:var(--ink)}
+.ptitle h1{color:var(--ink)}
+.qlist a:hover,.qlist button:hover{background:var(--card2)}
+.verse{border-left:4px solid var(--gold)}
+.count div{background:var(--card2);border-color:var(--line)}
+.progress{background:var(--line)}
+.cal .d.ev{background:var(--card2)}
+#bot .bh .x{color:var(--ink)}
 </style>
 </head>
 <body>
@@ -386,7 +413,6 @@ section>.sec-head h2,section>h2{font-size:22px;text-transform:uppercase;letter-s
   <div class="card" id="saludo" style="padding:0;overflow:hidden;position:relative"><img id="salImg" src="" alt="Feliz Navidad y bendecido año 2027 de parte de los Drs. Otoniel y Xiomara Collins" style="width:100%;display:block;aspect-ratio:1600/1088;object-fit:cover">
     <div class="seg" role="group" aria-label="Idioma del saludo"><button class="on" data-sal="es">ES</button><button data-sal="en">EN</button></div></div>
   <div class="card" id="homeAcct"><b>Entra a tu cuenta</b><p class="small" style="margin:4px 0 10px">Pastores y ministros entran con su número de credencial. Los demás, con su correo.</p><div class="guide2"><button class="btn gold" data-go="ministros">Soy ministro</button><button class="btn line" data-go="registro">Registrarme</button></div></div>
-  <div class="card verse"><p class="kick">Versículo del día</p><blockquote id="vdTxt"></blockquote><div class="vfoot"><b id="vdRef"></b><a id="vdLnk" href="#" target="_blank" rel="noopener">Leer el capítulo ›</a></div><p class="vcopy">Reina-Valera 1960 © Sociedades Bíblicas en América Latina, 1960. Renovado © Sociedades Bíblicas Unidas, 1988. Utilizado con permiso.</p></div>
   <div class="hero" id="hero"></div>
 
   <div class="sec-head"><h2>Próximos eventos</h2></div>
@@ -400,32 +426,11 @@ section>.sec-head h2,section>h2{font-size:22px;text-transform:uppercase;letter-s
     <button data-go="ministros"><b>Área de pastores y ministros</b><span>Credencial, ruta ministerial y avisos</span></button>
     <button data-go="biblioteca"><b>Biblioteca</b><span>Logos, materiales y recursos gratuitos</span></button>
   </nav>
-  <form class="card hsearch" id="hsearch" role="search">
-    <h3>BUSCAR IGLESIA</h3>
-    <div class="small">Todas las iglesias de la región: pastor, dirección y teléfono.</div>
-    <div class="hs-row"><input id="hq" type="search" placeholder="Iglesia, ciudad o pastor" aria-label="Buscar iglesia"><button class="btn gold" type="submit">Buscar</button></div>
-  </form>
-  <svg id="ring" hidden></svg><span id="repMonthH" hidden></span><span id="repTxt" hidden></span>
-
   <div class="card" style="border-color:var(--gold)"><span class="kick">Clamor Regional</span><h3 style="margin:4px 0">Todos los lunes · 12:00 a 2:00 p.m.</h3><div class="small">Oficina regional · 7712 E Chelsea St, Tampa, FL 33610</div><div class="guide2"><button class="btn gold" data-go="oracion">Dejar mi petición</button><a class="btn line" href="https://www.google.com/maps/search/?api=1&query=7712+E+Chelsea+St+Tampa+FL+33610" target="_blank" rel="noopener">Cómo llegar</a></div></div>
 
-  <div class="card live"><div class="lv-top"><span class="lv-dot" aria-hidden="true"></span><span class="kick" style="margin:0">Programa en vivo</span></div><h3>Región Responde</h3><p class="small">El programa de la Región Sureste Hispana, en vivo una vez al mes por Facebook y YouTube.</p><div class="guide2"><a class="btn gold" href="https://www.youtube.com/channel/UCrSwx_tlcEDWNu79DOBXxhg/live" target="_blank" rel="noopener">Ver en YouTube</a><a class="btn line" href="https://www.facebook.com/sehcog/live" target="_blank" rel="noopener">Ver en Facebook</a></div><h4 class="rrh">Programas anteriores</h4><div class="rrlist" id="rrList"></div><button class="btn line rrmore" id="rrMore">Ver los 13 programas</button></div>
+  <svg id="ring" hidden></svg><span id="repMonthH" hidden></span><span id="repTxt" hidden></span>
 
-  <div class="sec-head"><h2>Videos</h2></div>
-  <div class="scroller" id="vidScroll"></div>
-
-  <div class="sec-head" style="margin-top:10px"><h2>Calendario 2027</h2><button class="link" data-go="eventos">Ver en la app ›</button></div>
-  <div class="grid c2">
-    <a class="card rowl" href="https://www.sehcog.org/product-page/calendario-2027" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4M8 14h2M12 14h2M16 14h0"/></svg></span><span class="tx"><b>Calendario impreso</b><span>Pídelo en la Tienda Regional</span></span><span class="ch">›</span></a>
-    <a class="card rowl" href="https://www.sehcog.org/calendario-2027" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M10 18h4M9 7h6M9 11h6"/></svg></span><span class="tx"><b>Calendario digital</b><span>ID 2033 · Una Iglesia Movilizada · Marcos 16:15</span></span><span class="ch">›</span></a>
-  </div>
-
-  <div class="tiles t2">
-    <button class="card tile" data-go="mision"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg><b>Misión y Visión</b></button>
-    <button class="card tile" data-go="fe"><svg viewBox="0 0 24 24"><path d="M5 4h10a4 4 0 0 1 4 4v12H9a4 4 0 0 1-4-4z"/><path d="M12 8v6M9.5 10.5h5"/></svg><b>Declaración de Fe</b></button>
-  </div>
-
-  <div class="card foot" id="contact"></div>
+  <div class="card verse"><p class="kick">Versículo del día</p><blockquote id="vdTxt"></blockquote><div class="vfoot"><b id="vdRef"></b><a id="vdLnk" href="#" target="_blank" rel="noopener">Leer el capítulo ›</a></div><p class="vcopy">Reina-Valera 1960 © Sociedades Bíblicas en América Latina, 1960. Renovado © Sociedades Bíblicas Unidas, 1988. Utilizado con permiso.</p></div>
 </section>
 
 <!-- AVISOS -->
@@ -433,6 +438,12 @@ section>.sec-head h2,section>h2{font-size:22px;text-transform:uppercase;letter-s
 
 <!-- EVENTOS -->
 <section data-view="eventos" hidden>
+  <div class="sec-head" style="margin-top:10px"><h2>Calendario 2027</h2><button class="link" data-go="eventos">Ver en la app ›</button></div>
+  <div class="grid c2">
+    <a class="card rowl" href="https://www.sehcog.org/product-page/calendario-2027" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4M8 14h2M12 14h2M16 14h0"/></svg></span><span class="tx"><b>Calendario impreso</b><span>Pídelo en la Tienda Regional</span></span><span class="ch">›</span></a>
+    <a class="card rowl" href="https://www.sehcog.org/calendario-2027" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M10 18h4M9 7h6M9 11h6"/></svg></span><span class="tx"><b>Calendario digital</b><span>ID 2033 · Una Iglesia Movilizada · Marcos 16:15</span></span><span class="ch">›</span></a>
+  </div>
+
   <div class="card">
     <div class="cal-nav"><button id="pm" aria-label="Mes anterior">‹</button><h3 id="ml"></h3><button id="nm" aria-label="Mes siguiente">›</button></div>
     <div class="cal" id="cal"></div>
@@ -479,9 +490,9 @@ section>.sec-head h2,section>h2{font-size:22px;text-transform:uppercase;letter-s
   <div class="card">
     <div class="sec-head" style="margin:0 0 10px"><h3 id="repMonth">Mi control del mes</h3><span class="pill warn" id="repPill">0 de 3</span></div>
     <div class="progress"><span id="repBar" style="width:0%"></span></div>
-    <div class="check" style="margin-top:10px"><input type="checkbox" id="r1"><label for="r1" style="margin:0;color:#fff">Reporte ministerial</label></div>
-    <div class="check"><input type="checkbox" id="r2"><label for="r2" style="margin:0;color:#fff">Reporte iglesia local</label></div>
-    <div class="check"><input type="checkbox" id="r3"><label for="r3" style="margin:0;color:#fff">Diezmos y reportes mensuales</label></div>
+    <div class="check" style="margin-top:10px"><input type="checkbox" id="r1"><label for="r1" style="margin:0">Reporte ministerial</label></div>
+    <div class="check"><input type="checkbox" id="r2"><label for="r2" style="margin:0">Reporte iglesia local</label></div>
+    <div class="check"><input type="checkbox" id="r3"><label for="r3" style="margin:0">Diezmos y reportes mensuales</label></div>
     <p class="small" style="margin:6px 0 0" id="repDue"></p>
   </div>
   <div class="card foot" id="contact3"></div>
@@ -498,8 +509,14 @@ section>.sec-head h2,section>h2{font-size:22px;text-transform:uppercase;letter-s
 
 <!-- MÁS -->
 <section data-view="mas" hidden>
+  <form class="card hsearch" id="hsearch" role="search">
+    <h3>BUSCAR IGLESIA</h3>
+    <div class="small">Todas las iglesias de la región: pastor, dirección y teléfono.</div>
+    <div class="hs-row"><input id="hq" type="search" placeholder="Iglesia, ciudad o pastor" aria-label="Buscar iglesia"><button class="btn gold" type="submit">Buscar</button></div>
+  </form>
   <div class="tiles" id="moreTiles"></div>
   <div class="card foot" id="contact2"></div>
+  <div class="card foot" id="contact"></div>
 </section>
 
 <!-- MINISTERIOS -->
@@ -552,6 +569,11 @@ section>.sec-head h2,section>h2{font-size:22px;text-transform:uppercase;letter-s
 
 <!-- VIDEOS -->
 <section data-view="videos" hidden>
+  <div class="sec-head"><h2>Videos</h2></div>
+  <div class="scroller" id="vidScroll"></div>
+
+  <div class="card live"><div class="lv-top"><span class="lv-dot" aria-hidden="true"></span><span class="kick" style="margin:0">Programa en vivo</span></div><h3>Región Responde</h3><p class="small">El programa de la Región Sureste Hispana, en vivo una vez al mes por Facebook y YouTube.</p><div class="guide2"><a class="btn gold" href="https://www.youtube.com/channel/UCrSwx_tlcEDWNu79DOBXxhg/live" target="_blank" rel="noopener">Ver en YouTube</a><a class="btn line" href="https://www.facebook.com/sehcog/live" target="_blank" rel="noopener">Ver en Facebook</a></div><h4 class="rrh">Programas anteriores</h4><div class="rrlist" id="rrList"></div><button class="btn line rrmore" id="rrMore">Ver los 13 programas</button></div>
+
   <div class="grid c2" id="vidGrid"></div>
   <a class="btn gold wide" href="https://www.youtube.com/channel/UCrSwx_tlcEDWNu79DOBXxhg" target="_blank" rel="noopener">Abrir el canal de YouTube</a>
 </section>
@@ -697,9 +719,9 @@ section>.sec-head h2,section>h2{font-size:22px;text-transform:uppercase;letter-s
     <div><label for="p-church">Iglesia (opcional)</label><input id="p-church" list="chl"></div>
     <div><label for="p-cat">Motivo</label><select id="p-cat"><option>Salud</option><option>Familia</option><option>Ministerio e iglesia</option><option>Trabajo y finanzas</option><option>Salvación de un ser querido</option><option>Acción de gracias</option><option>Otro</option></select></div>
     <div><label for="p-text">Petición</label><textarea id="p-text" rows="4" required style="width:100%;font:inherit;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--deep);color:#fff"></textarea></div>
-    <div class="check"><input type="checkbox" id="p-clamor" checked><label for="p-clamor" style="margin:0;color:#fff">Presentarla en el Clamor Regional del lunes</label></div>
-    <div class="check"><input type="checkbox" id="p-pub"><label for="p-pub" style="margin:0;color:#fff">Compartirla con la región para que otros oren (sin mi nombre)</label></div>
-    <div class="check"><input type="checkbox" id="p-call"><label for="p-call" style="margin:0;color:#fff">Quiero que un ministro me contacte</label></div>
+    <div class="check"><input type="checkbox" id="p-clamor" checked><label for="p-clamor" style="margin:0">Presentarla en el Clamor Regional del lunes</label></div>
+    <div class="check"><input type="checkbox" id="p-pub"><label for="p-pub" style="margin:0">Compartirla con la región para que otros oren (sin mi nombre)</label></div>
+    <div class="check"><input type="checkbox" id="p-call"><label for="p-call" style="margin:0">Quiero que un ministro me contacte</label></div>
     <div id="p-phoneBox" hidden><label for="p-phone">Teléfono</label><input id="p-phone" inputmode="tel"></div>
     <button class="btn gold" type="submit">Enviar petición</button>
     <p class="small" style="margin:0">Llega en privado al equipo de oración de la oficina regional.</p>
