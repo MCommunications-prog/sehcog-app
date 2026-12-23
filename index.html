@@ -626,12 +626,24 @@ input:disabled,select:disabled{background:var(--card2);color:var(--muted)}
     <div><label for="ml-ape">Primer apellido</label><input id="ml-ape" autocapitalize="words" required></div>
     <button class="btn gold" type="submit" id="ml-go">Entrar</button>
     <p class="small" id="ml-msg" style="margin:0" role="status"></p>
+    <p class="small" style="margin:0">¿Ya entraste en otro teléfono o computadora? <button class="link" type="button" id="ml-toMail" style="padding:0">Entra con tu correo</button></p>
+  </form>
+  <form class="card form" id="mlMail" hidden>
+    <h3>Entrar con tu correo</h3>
+    <p class="small" style="margin:0">Usa el correo y la contraseña que pusiste en tu otro teléfono o computadora.</p>
+    <div><label for="mm-mail">Correo</label><input id="mm-mail" type="email" autocomplete="email" required></div>
+    <div><label for="mm-pass">Contraseña</label><input id="mm-pass" type="password" autocomplete="current-password" required></div>
+    <button class="btn gold" type="submit">Entrar</button>
+    <p class="small" style="margin:0"><button class="link" type="button" id="mm-forgot" style="padding:0">Olvidé mi contraseña</button> · <button class="link" type="button" id="mm-back" style="padding:0">Entrar con mi credencial</button></p>
+    <p class="small" id="mm-msg" style="margin:0" role="status"></p>
   </form>
   <div class="card" id="minWait" hidden><h3 id="mw-t">Tu acceso está en revisión</h3><p class="small" style="margin:6px 0 0" id="mw-d"></p></div>
+  <div class="card form" data-link hidden><h3>Usa tu cuenta en otro teléfono o computadora</h3><p class="small" style="margin:0" data-lt>Pon un correo y una contraseña. Después entras con ellos en cualquier otro equipo y ves tu mismo perfil.</p><div data-lf><div><label>Correo</label><input type="email" data-lm autocomplete="email"></div><div><label>Contraseña (mínimo 6)</label><input type="password" data-lp minlength="6" autocomplete="new-password"></div><button class="btn gold" type="button" data-lgo>Guardar correo y contraseña</button></div><p class="small" data-lmsg style="margin:0" role="status"></p></div>
   <div class="card"><b>¿No eres ministro?</b><p class="small" style="margin:4px 0 10px">Cualquier persona puede usar la app y tener su perfil.</p><button class="btn line wide" data-go="registro">Registrarme</button></div>
   </div>
   <div id="minArea" hidden style="display:grid;gap:14px">
     <div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:10px"><div><b id="minHi">Bienvenido</b><div class="small" id="minSub"></div></div></div>
+    <div class="card form" data-link hidden><h3>Usa tu cuenta en otro teléfono o computadora</h3><p class="small" style="margin:0" data-lt>Pon un correo y una contraseña. Después entras con ellos en cualquier otro equipo y ves tu mismo perfil.</p><div data-lf><div><label>Correo</label><input type="email" data-lm autocomplete="email"></div><div><label>Contraseña (mínimo 6)</label><input type="password" data-lp minlength="6" autocomplete="new-password"></div><button class="btn gold" type="button" data-lgo>Guardar correo y contraseña</button></div><p class="small" data-lmsg style="margin:0" role="status"></p></div>
     <h2>Avisos para ministros</h2>
     <div class="grid" id="minNews"></div>
     <h2>Mis herramientas</h2>
@@ -1044,21 +1056,35 @@ let ME=null; // {u, cred:{n,a,r,i,c}, ok}
 async function loadMe(){const {auth,F,db}=await fb();const u=auth.currentUser;if(!u){ME=null;return}
  const us=await F.getDoc(F.doc(db,"users",u.uid)).catch(()=>null);const d=us&&us.exists()?us.data():{};
  let cr=null;if(d.clave){const c=await F.getDoc(F.doc(db,"cred",d.clave)).catch(()=>null);cr=c&&c.exists()?c.data():null}
- ME={u,d,cred:cr,ok:d.aprobado===true}}
+ let pv=null;if(d.clave&&d.aprobado===true){const p=await F.getDoc(F.doc(db,"privado",d.clave)).catch(()=>null);pv=p&&p.exists()?p.data():null}
+ if(d.cn&&!st.get("credNum",""))st.set("credNum",d.cn);
+ ME={u,d,cred:cr,pv,ok:d.aprobado===true}}
 function paintAcct(){const u=ME&&ME.u;const who=ME&&ME.cred?ME.cred.n+" "+ME.cred.a:u&&!u.isAnonymous?(ME.d.nombre||u.displayName||u.email):"";
  $("#acctDot").hidden=!who;$("#homeAcct").hidden=!!who;$("#acNow").hidden=!who;if(who){$("#acWho").textContent=who;$("#acSub").textContent=ME.cred?(ME.ok?"Ministro · acceso aprobado":"Ministro · en revisión de la oficina"):"Miembro"}}
 function selSet(el,v){if(!v)return;if(![...el.options].some(o=>o.value===v||o.text===v))el.add(new Option(v,v));el.value=v}
 const OFI=["name","rank","cred","role","church","dist"];
+const MESEN={Jan:"01",Feb:"02",Mar:"03",Apr:"04",May:"05",Jun:"06",Jul:"07",Aug:"08",Sep:"09",Oct:"10",Nov:"11",Dec:"12"};
+function isoD(t){const m=/^(\w{3})\s+(\d{1,2})\s+(\d{4})$/.exec(t||"");return m&&MESEN[m[1]]?m[3]+"-"+MESEN[m[1]]+"-"+m[2].padStart(2,"0"):""}
+function paintLink(){const u=ME&&ME.u;document.querySelectorAll("[data-link]").forEach(c=>{c.hidden=!(ME&&ME.cred);if(c.hidden)return;
+ const has=u&&!u.isAnonymous&&u.email;c.querySelector("[data-lf]").hidden=!!has;
+ c.querySelector("[data-lt]").textContent=has?"Ya puedes entrar en cualquier otro teléfono o computadora con "+u.email+" y tu contraseña (Pastores y ministros › Entra con tu correo).":"Pon un correo y una contraseña. Después entras con ellos en cualquier otro equipo y ves tu mismo perfil.";
+ const b=c.querySelector("[data-lgo]");b.onclick=async()=>{const m=c.querySelector("[data-lmsg]");m.textContent="Guardando…";
+  try{const {auth,Au}=await fb();const cr=Au.EmailAuthProvider.credential(c.querySelector("[data-lm]").value.trim(),c.querySelector("[data-lp]").value);
+   await Au.linkWithCredential(auth.currentUser,cr);await auth.currentUser.reload();ME.u=auth.currentUser;m.textContent="";paintLink();toast("Listo: ya puedes entrar en otro equipo")}
+  catch(err){m.textContent=err.code==="auth/email-already-in-use"||err.code==="auth/credential-already-in-use"?"Ese correo ya tiene otra cuenta en la app. Usa otro correo.":(AUERR[err.code]||"No se pudo guardar. Revisa el correo y la contraseña.")}}})}
 function fillFromCred(){const c=ME&&ME.cred;const note=$("#pfNote");
  OFI.forEach(k=>{const el=$("#f-"+k);el.disabled=!!c;el.title=c?"Dato de la oficina regional":""});if(note)note.hidden=!c;if(!c)return;
  $("#f-name").value=c.n+" "+c.a;selSet($("#f-rank"),c.r==="Exhortador"?"Ministro Exhortador":c.r);
  $("#f-cred").value=st.get("credNum","")||"";selSet($("#f-role"),c.c||"Miembro");$("#f-church").value=c.i||"";
  $("#f-dist").value=c.z?("Zona "+c.z.replace(/^(\d+)\s*\((.*)\)$/,"$1 · Supervisor $2")):"";
  const x=ME.d||{};["since","start","min","phone","email","addr"].forEach(k=>{if(x[k]!=null&&x[k]!=="")$("#f-"+k).value=x[k]});
+ const v=ME.pv;if(v){const fill=(k,val)=>{const el=$("#f-"+k);if(val&&!el.value)el.value=val};
+  fill("since",isoD(v.credDate));fill("start",isoD(v.start));fill("phone",v.tel&&v.tel.length?v.tel[0].n:"");fill("email",v.email);fill("addr",v.addr)}
  if(typeof paint==="function")paint()}
-function paintMin(){paintAcct();const gate=$("#minGate"),area=$("#minArea");
- if(!ME||!ME.cred){gate.hidden=false;$("#minLogin").hidden=false;$("#minWait").hidden=true;area.hidden=true;return}
+function paintMin(){paintAcct();paintLink();const gate=$("#minGate"),area=$("#minArea");
+ if(!ME||!ME.cred){gate.hidden=false;$("#minLogin").hidden=$("#mlMail").dataset.on==="1";$("#mlMail").hidden=!$("#minLogin").hidden;$("#minWait").hidden=true;area.hidden=true;return}
  const c=ME.cred;fillFromCred();
+ $("#mlMail").hidden=true;
  if(!ME.ok){gate.hidden=false;$("#minLogin").hidden=true;$("#minWait").hidden=false;area.hidden=true;
   $("#mw-t").textContent="Hola, "+c.n;$("#mw-d").textContent=`Te encontramos: ${c.r}${c.i?" · "+c.i:""}. La oficina regional está confirmando tu acceso; cuando lo apruebe, esta área se abre sola.`;return}
  gate.hidden=true;area.hidden=false;
@@ -1073,11 +1099,18 @@ $("#minLogin").onsubmit=async e=>{e.preventDefault();const m=$("#ml-msg"),b=$("#
   if(!auth.currentUser)await Au.signInAnonymously(auth);
   const uid=auth.currentUser.uid;
   try{await F.setDoc(F.doc(db,"claims",h),{uid,at:F.serverTimestamp()})}
-  catch(err){m.textContent="No encontramos esa credencial con ese apellido, o ya tiene una cuenta en otro teléfono. Revisa los datos. Si cambiaste de teléfono, escribe a oficina@sehcog.org.";b.disabled=false;return}
-  await F.setDoc(F.doc(db,"users",uid),{clave:h,tipo:"ministro",at:F.serverTimestamp()},{merge:true});st.set("credNum",$("#ml-cred").value.replace(/\D/g,""));
+  catch(err){m.textContent="Esa credencial ya está abierta en otro teléfono o computadora (o los datos no coinciden). Si ya entraste en otro equipo, toca «Entra con tu correo» aquí abajo. Si no pusiste correo allá, abre la app en ese equipo, ve a Pastores y ministros y toca «Usa tu cuenta en otro teléfono o computadora».";b.disabled=false;return}
+  await F.setDoc(F.doc(db,"users",uid),{clave:h,cn:$("#ml-cred").value.replace(/\D/g,""),tipo:"ministro",at:F.serverTimestamp()},{merge:true});st.set("credNum",$("#ml-cred").value.replace(/\D/g,""));
   await loadMe();m.textContent="";paintMin();toast("Te encontramos")}
  catch(err){m.textContent="No se pudo conectar. Revisa tu internet e inténtalo de nuevo."}
  b.disabled=false};
+$("#ml-toMail").onclick=()=>{$("#mlMail").dataset.on="1";paintMin()};$("#mm-back").onclick=()=>{$("#mlMail").dataset.on="";paintMin()};
+$("#mlMail").onsubmit=async e=>{e.preventDefault();const m=$("#mm-msg");m.textContent="Entrando…";
+ try{const {auth,Au}=await fb();await Au.signInWithEmailAndPassword(auth,$("#mm-mail").value.trim(),$("#mm-pass").value);await loadMe();
+  m.textContent=ME&&ME.cred?"":"Esa cuenta no tiene credencial de ministro.";$("#mlMail").dataset.on="";paintMin();if(ME&&ME.cred)toast("Sesión iniciada")}
+ catch(err){m.textContent=AUERR[err.code]||"No se pudo entrar."}};
+$("#mm-forgot").onclick=async()=>{const m=$("#mm-msg"),em=$("#mm-mail").value.trim();if(!em){m.textContent="Escribe tu correo arriba y toca otra vez.";return}
+ try{const {auth,Au}=await fb();await Au.sendPasswordResetEmail(auth,em);m.textContent="Te enviamos un correo para cambiar la contraseña."}catch(err){m.textContent=AUERR[err.code]||"No se pudo enviar."}};
 /* Registro de miembros */
 function paintReg(){const u=ME&&ME.u;const mem=u&&!u.isAnonymous;$("#rgDone").hidden=!mem;$("#rgForm").hidden=!!mem||$("#rgForm").dataset.m==="lg";$("#lgForm").hidden=!!mem||$("#rgForm").dataset.m!=="lg";
  if(mem){$("#rd-t").textContent="Hola, "+((ME.d.nombre||u.displayName||"").split(" ")[0]||"bienvenido");$("#rd-d").textContent="Tu cuenta está lista ("+u.email+"). Tu perfil y tus boletos se guardan con ella."}}
