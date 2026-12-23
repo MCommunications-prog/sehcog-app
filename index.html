@@ -579,6 +579,7 @@ section>.sec-head h2,section>h2{font-size:22px;text-transform:uppercase;letter-s
   <div class="grid c2" id="myOrders"></div>
   <h2>Perfil ministerial</h2>
   <form class="card form" id="pf">
+    <p class="small" id="pfNote" hidden style="margin:0;color:var(--gold)">Tus datos de la oficina regional ya están aquí. Solo completa lo que falta.</p>
     <div><label for="f-name">Nombre completo</label><input id="f-name" value="" placeholder="Tu nombre completo"></div>
     <div class="g2"><div><label for="f-rank">Rango ministerial</label><select id="f-rank"><option>Miembro (sin credencial)</option><option>Ministro Exhortador</option><option>Ministro Ordenado</option><option>Obispo Ordenado</option></select></div><div><label for="f-cred">N.º de credencial</label><input id="f-cred" inputmode="numeric" value=""></div></div>
     <div class="g2"><div><label for="f-since">Fecha del rango</label><input id="f-since" type="date" value=""></div><div><label for="f-start">Inicio en el ministerio</label><input id="f-start" type="date" value=""></div></div>
@@ -589,7 +590,7 @@ section>.sec-head h2,section>h2{font-size:22px;text-transform:uppercase;letter-s
     <div class="g2"><div><label for="f-phone">Teléfono</label><input id="f-phone" inputmode="tel" value=""></div><div><label for="f-email">Correo</label><input id="f-email" type="email" value=""></div></div>
     <div><label for="f-addr">Dirección postal (para envíos)</label><input id="f-addr" value=""></div>
     <button class="btn gold" type="submit">Guardar perfil</button>
-    <p class="small" style="margin:0">Tu perfil se guarda solo en este teléfono. Sirve para llenar el registro a eventos y el pedido del ID.</p>
+    <p class="small" style="margin:0">Si entraste a tu cuenta, tu perfil se guarda con ella. Si no, solo en este teléfono.</p>
   </form>
 </section>
 
@@ -981,7 +982,8 @@ const PF=["name","rank","cred","since","start","role","church","dist","min","pho
 function paint(){const n=$("#f-name").value,r=$("#f-rank").value,hc=!r.startsWith("Miembro");$("#cName").textContent=n||"Tu nombre";$("#cIni").textContent=ini(n)||"—";$("#cRank").textContent=r;$("#cCred").textContent=hc?($("#f-cred").value||"—"):"—";$("#cRole").textContent=$("#f-role").value;$("#cChurch").textContent=$("#f-church").value;$("#cDist").textContent=$("#f-dist").value;$("#f-cred").closest("div").hidden=!hc}
 {const s=prof();PF.forEach(k=>{if(s[k]!=null)$("#f-"+k).value=s[k]})}
 paint();$("#pf").addEventListener("input",paint);$("#pf").addEventListener("change",paint);
-$("#pf").addEventListener("submit",e=>{e.preventDefault();const o={};PF.forEach(k=>o[k]=$("#f-"+k).value);st.set("perfil-v3",o);toast("Perfil guardado")});
+$("#pf").addEventListener("submit",e=>{e.preventDefault();const o={};PF.forEach(k=>o[k]=$("#f-"+k).value);st.set("perfil-v3",o);toast("Perfil guardado");
+ if(typeof ME!=="undefined"&&ME&&ME.u){const x={};["since","start","min","phone","email","addr"].forEach(k=>x[k]=o[k]||"");if(!ME.cred){x.nombre=o.name;x.iglesia=o.church}fb().then(({F,db})=>F.setDoc(F.doc(db,"users",ME.u.uid),x,{merge:true})).catch(()=>{})}});
 
 /* tienda + carrito + pedidos */
 let cart=st.get("cart",[]),orders=st.get("orders",[]);
@@ -1023,9 +1025,18 @@ async function loadMe(){const {auth,F,db}=await fb();const u=auth.currentUser;if
  ME={u,d,cred:cr,ok:d.aprobado===true}}
 function paintAcct(){const u=ME&&ME.u;const who=ME&&ME.cred?ME.cred.n+" "+ME.cred.a:u&&!u.isAnonymous?(ME.d.nombre||u.displayName||u.email):"";
  $("#acctDot").hidden=!who;$("#homeAcct").hidden=!!who;$("#acNow").hidden=!who;if(who){$("#acWho").textContent=who;$("#acSub").textContent=ME.cred?(ME.ok?"Ministro · acceso aprobado":"Ministro · en revisión de la oficina"):"Miembro"}}
+function selSet(el,v){if(!v)return;if(![...el.options].some(o=>o.value===v||o.text===v))el.add(new Option(v,v));el.value=v}
+const OFI=["name","rank","cred","role","church","dist"];
+function fillFromCred(){const c=ME&&ME.cred;const note=$("#pfNote");
+ OFI.forEach(k=>{const el=$("#f-"+k);el.disabled=!!c;el.title=c?"Dato de la oficina regional":""});if(note)note.hidden=!c;if(!c)return;
+ $("#f-name").value=c.n+" "+c.a;selSet($("#f-rank"),c.r==="Exhortador"?"Ministro Exhortador":c.r);
+ $("#f-cred").value=st.get("credNum","")||"";selSet($("#f-role"),c.c||"Miembro");$("#f-church").value=c.i||"";
+ $("#f-dist").value=c.z?("Zona "+c.z.replace(/^(\d+)\s*\((.*)\)$/,"$1 · Supervisor $2")):"";
+ const x=ME.d||{};["since","start","min","phone","email","addr"].forEach(k=>{if(x[k]!=null&&x[k]!=="")$("#f-"+k).value=x[k]});
+ if(typeof paint==="function")paint()}
 function paintMin(){paintAcct();const gate=$("#minGate"),area=$("#minArea");
  if(!ME||!ME.cred){gate.hidden=false;$("#minLogin").hidden=false;$("#minWait").hidden=true;area.hidden=true;return}
- const c=ME.cred;
+ const c=ME.cred;fillFromCred();
  if(!ME.ok){gate.hidden=false;$("#minLogin").hidden=true;$("#minWait").hidden=false;area.hidden=true;
   $("#mw-t").textContent="Hola, "+c.n;$("#mw-d").textContent=`Te encontramos: ${c.r}${c.i?" · "+c.i:""}. La oficina regional está confirmando tu acceso; cuando lo apruebe, esta área se abre sola.`;return}
  gate.hidden=true;area.hidden=false;
@@ -1041,7 +1052,7 @@ $("#minLogin").onsubmit=async e=>{e.preventDefault();const m=$("#ml-msg"),b=$("#
   const uid=auth.currentUser.uid;
   try{await F.setDoc(F.doc(db,"claims",h),{uid,at:F.serverTimestamp()})}
   catch(err){m.textContent="No encontramos esa credencial con ese apellido, o ya tiene una cuenta en otro teléfono. Revisa los datos. Si cambiaste de teléfono, escribe a oficina@sehcog.org.";b.disabled=false;return}
-  await F.setDoc(F.doc(db,"users",uid),{clave:h,tipo:"ministro",at:F.serverTimestamp()},{merge:true});
+  await F.setDoc(F.doc(db,"users",uid),{clave:h,tipo:"ministro",at:F.serverTimestamp()},{merge:true});st.set("credNum",$("#ml-cred").value.replace(/\D/g,""));
   await loadMe();m.textContent="";paintMin();toast("Te encontramos")}
  catch(err){m.textContent="No se pudo conectar. Revisa tu internet e inténtalo de nuevo."}
  b.disabled=false};
@@ -1233,7 +1244,7 @@ addEventListener("hashchange",()=>{if(location.hash==="#avisos")setTimeout(()=>{
 const V={inicio:null,ministros:["Pastores y Ministros","Área exclusiva"],biblioteca:["Biblioteca","Recursos para la iglesia"],oracion:["Clamor Regional","Lunes de 12 a 2 p.m. · Deja tu petición"],avisos:["Avisos","De la oficina regional"],iglesias:["Buscar iglesia","Iglesias de la región"],eventos:["Eventos","Calendario de eventos"],reportar:["Reportar","Reportes y pagos en línea"],ministerios:["Ministerios","Conozca nuestros ministerios"],areas:["Pilares Estratégicos","ID 2033 · Una Iglesia Movilizada"],mas:["Más",""],id:["Perfil ministerial","Mi ID, boletos y pedidos"],ofrenda:["Ofrenda","Formas de ofrendar"],videos:["Todos los videos","Recaps y asambleas"],tienda:["Tienda Regional RSEH","Pide desde la app"],liderazgo:["Quiénes somos","Liderazgo regional"],mision:["Misión y Visión","Quiénes somos"],fe:["Declaración de Fe","Nosotros creemos"],cuenta:["Mi cuenta","Entra o regístrate"],registro:["Registro","Para miembros y amigos"],oficina:["Oficina regional","Aprobación de accesos"],creditos:["Créditos","Quién hizo esta app"]};
 const TAB={cuenta:"inicio",registro:"inicio",oficina:"mas",creditos:"mas",ministros:"inicio",biblioteca:"inicio",oracion:"inicio",avisos:"inicio",id:"inicio",iglesias:"mas",ministerios:"mas",areas:"mas",videos:"mas",tienda:"mas",liderazgo:"mas",mision:"mas",fe:"mas"};
 const MAIN=["inicio","eventos","reportar","ofrenda","mas"];
-function go(v){if(!(v in V))v="inicio";if(v==="ministros"||v==="registro"||v==="oficina"||v==="cuenta"){st.set("acc",true);accStart();if(v==="oficina")fb().then(paintOf).catch(()=>{})}if(v==="avisos")setTimeout(()=>{read=NEWS.map(n=>n.id);st.set("read",read);paintNews()},1200);document.querySelectorAll("[data-view]").forEach(s=>s.hidden=s.dataset.view!==v);
+function go(v){if(!(v in V))v="inicio";if(v==="ministros"||v==="registro"||v==="oficina"||v==="cuenta"||v==="id"){st.set("acc",true);accStart();if(v==="oficina")fb().then(paintOf).catch(()=>{})}if(v==="avisos")setTimeout(()=>{read=NEWS.map(n=>n.id);st.set("read",read);paintNews()},1200);document.querySelectorAll("[data-view]").forEach(s=>s.hidden=s.dataset.view!==v);
  const t=TAB[v]||v;document.querySelectorAll("nav.tabs button").forEach(b=>b.dataset.go===t?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current"));
  $("#ptitle").hidden=!V[v];if(V[v]){$("#vt").textContent=V[v][0];$("#vs").textContent=V[v][1]}$("#backBtn").hidden=MAIN.includes(v);window.scrollTo(0,0)}
 document.addEventListener("click",e=>{const g=e.target.closest("[data-go]");if(g){e.preventDefault();location.hash=g.dataset.go}});
