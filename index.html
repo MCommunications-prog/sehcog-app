@@ -455,7 +455,7 @@ section>.sec-head h2,section>h2{font-size:22px;text-transform:uppercase;letter-s
     <a href="https://lookup.coghq.org/report/church/login.php" target="_blank" rel="noopener"><b>Reporte de la iglesia local</b><span>Para pastores y tesoreros</span></a>
   </nav>
   <div class="card"><h3>¿Cómo reportar en línea? Guía paso a paso</h3><p class="small" style="margin:6px 0 0">Recorrido interactivo con cada pantalla, desde entrar hasta enviar el reporte y pagar.</p>
-    <div class="guide2"><a class="btn gold" href="https://www.sehcog.org/reporte-en-linea" target="_blank" rel="noopener">SOY MINISTRO</a><a class="btn gold" href="https://www.sehcog.org/reporte-en-linea" target="_blank" rel="noopener">IGLESIA LOCAL</a></div></div>
+    <div class="guide2"><a class="btn gold" href="guia/#ministro" target="_blank" rel="noopener">SOY MINISTRO</a><a class="btn gold" href="guia/#iglesia" target="_blank" rel="noopener">IGLESIA LOCAL</a></div></div>
   <div class="sec-head"><h2>Pagar y ofrendar</h2></div>
   <nav class="card qlist" aria-label="Pagos">
     <a href="https://engage.suran.com/sehcog/s/give/gift/diezmosreportes" target="_blank" rel="noopener"><b>Diezmos y reportes mensuales</b><span>Pago en línea con tarjeta o banco</span></a>
@@ -980,7 +980,7 @@ $("#prayForm").onsubmit=e=>{e.preventDefault();const t=$("#p-text").value.trim()
 paintWall();
 
 /* Asistente virtual ECO: preguntas frecuentes, sin conexión ni IA */
-const GUIA="https://www.sehcog.org/reporte-en-linea";
+const GUIA="guia/";
 const ext=(u,t)=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`;const lk=(v,t)=>`<button class="lk" data-bgo="${v}">${t}</button>`;
 function ida(full){const face=`<circle cx="60" cy="34" r="24" fill="#fff"/><ellipse cx="51" cy="32" rx="3.2" ry="4.2" fill="#0E2A5D"/><ellipse cx="69" cy="32" rx="3.2" ry="4.2" fill="#0E2A5D"/><path d="M50 43 Q60 51 70 43" fill="none" stroke="#0E2A5D" stroke-width="3" stroke-linecap="round"/>`;
  return full?`<svg viewBox="0 0 120 160" aria-hidden="true">${face}<rect x="38" y="64" width="44" height="84" rx="8" fill="#fff"/><path d="M82 76 Q100 70 104 50" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/><path d="M38 80 Q26 96 30 112" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/><circle cx="60" cy="96" r="17" fill="#0E2A5D"/><image href="${IMG.iso}" x="47" y="81" width="26" height="30"/><rect x="38" y="122" width="44" height="7" fill="#C9A24D"/></svg>`
