@@ -626,24 +626,38 @@ input:disabled,select:disabled{background:var(--card2);color:var(--muted)}
     <div><label for="ml-ape">Primer apellido</label><input id="ml-ape" autocapitalize="words" required></div>
     <button class="btn gold" type="submit" id="ml-go">Entrar</button>
     <p class="small" id="ml-msg" style="margin:0" role="status"></p>
-    <p class="small" style="margin:0">¿Ya entraste en otro teléfono o computadora? <button class="link" type="button" id="ml-toMail" style="padding:0">Entra con tu correo</button></p>
+    <p class="small" style="margin:0">¿Ya creaste tu cuenta? <button class="link" type="button" id="ml-toMail" style="padding:0">Entra con tu correo y contraseña</button></p>
   </form>
   <form class="card form" id="mlMail" hidden>
     <h3>Entrar con tu correo</h3>
-    <p class="small" style="margin:0">Usa el correo y la contraseña que pusiste en tu otro teléfono o computadora.</p>
+    <p class="small" style="margin:0">Usa el correo y la contraseña que creaste la primera vez.</p>
     <div><label for="mm-mail">Correo</label><input id="mm-mail" type="email" autocomplete="email" required></div>
     <div><label for="mm-pass">Contraseña</label><input id="mm-pass" type="password" autocomplete="current-password" required></div>
     <button class="btn gold" type="submit">Entrar</button>
     <p class="small" style="margin:0"><button class="link" type="button" id="mm-forgot" style="padding:0">Olvidé mi contraseña</button> · <button class="link" type="button" id="mm-back" style="padding:0">Entrar con mi credencial</button></p>
     <p class="small" id="mm-msg" style="margin:0" role="status"></p>
   </form>
-  <div class="card" id="minWait" hidden><h3 id="mw-t">Tu acceso está en revisión</h3><p class="small" style="margin:6px 0 0" id="mw-d"></p></div>
-  <div class="card form" data-link hidden><h3>Usa tu cuenta en otro teléfono o computadora</h3><p class="small" style="margin:0" data-lt>Pon un correo y una contraseña. Después entras con ellos en cualquier otro equipo y ves tu mismo perfil.</p><div data-lf><div><label>Correo</label><input type="email" data-lm autocomplete="email"></div><div><label>Contraseña (mínimo 6)</label><input type="password" data-lp minlength="6" autocomplete="new-password"></div><button class="btn gold" type="button" data-lgo>Guardar correo y contraseña</button></div><p class="small" data-lmsg style="margin:0" role="status"></p></div>
+  <form class="card form" id="minSec" hidden autocomplete="on">
+    <h3 id="ms-t">Protege tu cuenta</h3>
+    <p class="small" style="margin:0">Tu perfil tiene datos personales. Crea tu contraseña: desde ahora entrarás con tu correo y esta contraseña, no con tu credencial. Así nadie más puede abrir tu perfil.</p>
+    <div><label for="ms-mail">Tu correo</label><input id="ms-mail" type="email" autocomplete="email" required></div>
+    <div><label for="ms-pass">Contraseña (mínimo 8, con letras y números)</label><input id="ms-pass" type="password" minlength="8" autocomplete="new-password" required></div>
+    <div><label for="ms-pass2">Repite la contraseña</label><input id="ms-pass2" type="password" minlength="8" autocomplete="new-password" required></div>
+    <button class="btn gold" type="submit">Guardar y continuar</button>
+    <p class="small" id="ms-msg" style="margin:0" role="status"></p>
+  </form>
+  <div class="card form" id="minVer" hidden>
+    <h3>Confirma tu correo</h3>
+    <p class="small" style="margin:0" id="mv-d"></p>
+    <button class="btn gold" type="button" id="mv-ok">Ya lo confirmé</button>
+    <p class="small" style="margin:0"><button class="link" type="button" id="mv-re" style="padding:0">Reenviar el correo</button></p>
+    <p class="small" id="mv-msg" style="margin:0" role="status"></p>
+  </div>
+  <div class="card" id="minWait" hidden><h3 id="mw-t">Tu acceso está en revisión</h3><p class="small" style="margin:6px 0 0" id="mw-d"></p><p class="small" style="margin:8px 0 0"><button class="link" type="button" data-out style="padding:0">Cerrar sesión</button></p></div>
   <div class="card"><b>¿No eres ministro?</b><p class="small" style="margin:4px 0 10px">Cualquier persona puede usar la app y tener su perfil.</p><button class="btn line wide" data-go="registro">Registrarme</button></div>
   </div>
   <div id="minArea" hidden style="display:grid;gap:14px">
-    <div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:10px"><div><b id="minHi">Bienvenido</b><div class="small" id="minSub"></div></div></div>
-    <div class="card form" data-link hidden><h3>Usa tu cuenta en otro teléfono o computadora</h3><p class="small" style="margin:0" data-lt>Pon un correo y una contraseña. Después entras con ellos en cualquier otro equipo y ves tu mismo perfil.</p><div data-lf><div><label>Correo</label><input type="email" data-lm autocomplete="email"></div><div><label>Contraseña (mínimo 6)</label><input type="password" data-lp minlength="6" autocomplete="new-password"></div><button class="btn gold" type="button" data-lgo>Guardar correo y contraseña</button></div><p class="small" data-lmsg style="margin:0" role="status"></p></div>
+    <div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:10px"><div><b id="minHi">Bienvenido</b><div class="small" id="minSub"></div></div><button class="link" type="button" data-out style="padding:0">Cerrar sesión</button></div>
     <h2>Avisos para ministros</h2>
     <div class="grid" id="minNews"></div>
     <h2>Mis herramientas</h2>
@@ -1065,13 +1079,6 @@ function selSet(el,v){if(!v)return;if(![...el.options].some(o=>o.value===v||o.te
 const OFI=["name","rank","cred","role","church","dist"];
 const MESEN={Jan:"01",Feb:"02",Mar:"03",Apr:"04",May:"05",Jun:"06",Jul:"07",Aug:"08",Sep:"09",Oct:"10",Nov:"11",Dec:"12"};
 function isoD(t){const m=/^(\w{3})\s+(\d{1,2})\s+(\d{4})$/.exec(t||"");return m&&MESEN[m[1]]?m[3]+"-"+MESEN[m[1]]+"-"+m[2].padStart(2,"0"):""}
-function paintLink(){const u=ME&&ME.u;document.querySelectorAll("[data-link]").forEach(c=>{c.hidden=!(ME&&ME.cred);if(c.hidden)return;
- const has=u&&!u.isAnonymous&&u.email;c.querySelector("[data-lf]").hidden=!!has;
- c.querySelector("[data-lt]").textContent=has?"Ya puedes entrar en cualquier otro teléfono o computadora con "+u.email+" y tu contraseña (Pastores y ministros › Entra con tu correo).":"Pon un correo y una contraseña. Después entras con ellos en cualquier otro equipo y ves tu mismo perfil.";
- const b=c.querySelector("[data-lgo]");b.onclick=async()=>{const m=c.querySelector("[data-lmsg]");m.textContent="Guardando…";
-  try{const {auth,Au}=await fb();const cr=Au.EmailAuthProvider.credential(c.querySelector("[data-lm]").value.trim(),c.querySelector("[data-lp]").value);
-   await Au.linkWithCredential(auth.currentUser,cr);await auth.currentUser.reload();ME.u=auth.currentUser;m.textContent="";paintLink();toast("Listo: ya puedes entrar en otro equipo")}
-  catch(err){m.textContent=err.code==="auth/email-already-in-use"||err.code==="auth/credential-already-in-use"?"Ese correo ya tiene otra cuenta en la app. Usa otro correo.":(AUERR[err.code]||"No se pudo guardar. Revisa el correo y la contraseña.")}}})}
 function fillFromCred(){const c=ME&&ME.cred;const note=$("#pfNote");
  OFI.forEach(k=>{const el=$("#f-"+k);el.disabled=!!c;el.title=c?"Dato de la oficina regional":""});if(note)note.hidden=!c;if(!c)return;
  $("#f-name").value=c.n+" "+c.a;selSet($("#f-rank"),c.r==="Exhortador"?"Ministro Exhortador":c.r);
@@ -1081,11 +1088,15 @@ function fillFromCred(){const c=ME&&ME.cred;const note=$("#pfNote");
  const v=ME.pv;if(v){const fill=(k,val)=>{const el=$("#f-"+k);if(val&&!el.value)el.value=val};
   fill("since",isoD(v.credDate));fill("start",isoD(v.start));fill("phone",v.tel&&v.tel.length?v.tel[0].n:"");fill("email",v.email);fill("addr",v.addr)}
  if(typeof paint==="function")paint()}
-function paintMin(){paintAcct();paintLink();const gate=$("#minGate"),area=$("#minArea");
+function paintMin(){paintAcct();const gate=$("#minGate"),area=$("#minArea");
  if(!ME||!ME.cred){gate.hidden=false;$("#minLogin").hidden=$("#mlMail").dataset.on==="1";$("#mlMail").hidden=!$("#minLogin").hidden;$("#minWait").hidden=true;area.hidden=true;return}
- const c=ME.cred;fillFromCred();
- $("#mlMail").hidden=true;
- if(!ME.ok){gate.hidden=false;$("#minLogin").hidden=true;$("#minWait").hidden=false;area.hidden=true;
+ const c=ME.cred;$("#mlMail").hidden=true;$("#minLogin").hidden=true;
+ const u=ME.u,secOk=u&&!u.isAnonymous&&u.email,verOk=secOk&&u.emailVerified;
+ $("#minSec").hidden=!!secOk;$("#minVer").hidden=!secOk||verOk;
+ if(!secOk){gate.hidden=false;$("#minWait").hidden=true;area.hidden=true;$("#ms-t").textContent="Hola, "+c.n+". Protege tu cuenta";return}
+ if(!verOk){gate.hidden=false;$("#minWait").hidden=true;area.hidden=true;$("#mv-d").textContent="Te enviamos un correo a "+u.email+". Ábrelo y toca el enlace para confirmar que es tuyo. Después vuelve aquí y toca «Ya lo confirmé». Si no lo ves, busca en Spam.";return}
+ fillFromCred();
+ if(!ME.ok){gate.hidden=false;$("#minWait").hidden=false;area.hidden=true;
   $("#mw-t").textContent="Hola, "+c.n;$("#mw-d").textContent=`Te encontramos: ${c.r}${c.i?" · "+c.i:""}. La oficina regional está confirmando tu acceso; cuando lo apruebe, esta área se abre sola.`;return}
  gate.hidden=true;area.hidden=false;
  $("#minHi").textContent="Bienvenido, "+c.n.split(" ")[0];$("#minSub").textContent=c.r+(c.i?" · "+c.i:"");
@@ -1099,7 +1110,7 @@ $("#minLogin").onsubmit=async e=>{e.preventDefault();const m=$("#ml-msg"),b=$("#
   if(!auth.currentUser)await Au.signInAnonymously(auth);
   const uid=auth.currentUser.uid;
   try{await F.setDoc(F.doc(db,"claims",h),{uid,at:F.serverTimestamp()})}
-  catch(err){m.textContent="Esa credencial ya está abierta en otro teléfono o computadora (o los datos no coinciden). Si ya entraste en otro equipo, toca «Entra con tu correo» aquí abajo. Si no pusiste correo allá, abre la app en ese equipo, ve a Pastores y ministros y toca «Usa tu cuenta en otro teléfono o computadora».";b.disabled=false;return}
+  catch(err){m.textContent="Esa credencial ya está abierta en otro teléfono o computadora (o los datos no coinciden). Si ya creaste tu cuenta, toca «Entra con tu correo» aquí abajo. Si nunca entraste y la credencial es tuya, escribe a oficina@sehcog.org para que la revisen.";b.disabled=false;return}
   await F.setDoc(F.doc(db,"users",uid),{clave:h,cn:$("#ml-cred").value.replace(/\D/g,""),tipo:"ministro",at:F.serverTimestamp()},{merge:true});st.set("credNum",$("#ml-cred").value.replace(/\D/g,""));
   await loadMe();m.textContent="";paintMin();toast("Te encontramos")}
  catch(err){m.textContent="No se pudo conectar. Revisa tu internet e inténtalo de nuevo."}
@@ -1111,6 +1122,19 @@ $("#mlMail").onsubmit=async e=>{e.preventDefault();const m=$("#mm-msg");m.textCo
  catch(err){m.textContent=AUERR[err.code]||"No se pudo entrar."}};
 $("#mm-forgot").onclick=async()=>{const m=$("#mm-msg"),em=$("#mm-mail").value.trim();if(!em){m.textContent="Escribe tu correo arriba y toca otra vez.";return}
  try{const {auth,Au}=await fb();await Au.sendPasswordResetEmail(auth,em);m.textContent="Te enviamos un correo para cambiar la contraseña."}catch(err){m.textContent=AUERR[err.code]||"No se pudo enviar."}};
+$("#minSec").onsubmit=async e=>{e.preventDefault();const m=$("#ms-msg"),pw=$("#ms-pass").value;
+ if(pw!==$("#ms-pass2").value){m.textContent="Las contraseñas no son iguales.";return}
+ if(pw.length<8||!/[a-zA-Z]/.test(pw)||!/\d/.test(pw)){m.textContent="Usa al menos 8 caracteres, con letras y números.";return}
+ m.textContent="Guardando…";
+ try{const {auth,Au,F,db}=await fb();const em=$("#ms-mail").value.trim();
+  await Au.linkWithCredential(auth.currentUser,Au.EmailAuthProvider.credential(em,pw));await auth.currentUser.getIdToken(true);
+  await F.setDoc(F.doc(db,"users",auth.currentUser.uid),{mail:em},{merge:true});
+  await Au.sendEmailVerification(auth.currentUser).catch(()=>{});await auth.currentUser.reload();await loadMe();m.textContent="";paintMin()}
+ catch(err){m.textContent=err.code==="auth/email-already-in-use"||err.code==="auth/credential-already-in-use"?"Ese correo ya tiene otra cuenta en la app. Usa otro correo.":(AUERR[err.code]||"No se pudo guardar. Revisa el correo y la contraseña.")}};
+$("#mv-ok").onclick=async()=>{const m=$("#mv-msg");m.textContent="Revisando…";const {auth}=await fb();await auth.currentUser.reload();await auth.currentUser.getIdToken(true);
+ if(!auth.currentUser.emailVerified){m.textContent="Todavía no está confirmado. Abre el correo y toca el enlace.";return}await loadMe();m.textContent="";paintMin();toast("Correo confirmado")};
+$("#mv-re").onclick=async()=>{const m=$("#mv-msg");try{const {auth,Au}=await fb();await Au.sendEmailVerification(auth.currentUser);m.textContent="Te lo enviamos otra vez."}catch(err){m.textContent=AUERR[err.code]||"Espera unos minutos e inténtalo de nuevo."}};
+document.querySelectorAll("[data-out]").forEach(b=>b.onclick=async()=>{const {auth,Au}=await fb();await Au.signOut(auth);ME=null;st.set("credNum","");paintMin();paintReg();toast("Sesión cerrada")});
 /* Registro de miembros */
 function paintReg(){const u=ME&&ME.u;const mem=u&&!u.isAnonymous;$("#rgDone").hidden=!mem;$("#rgForm").hidden=!!mem||$("#rgForm").dataset.m==="lg";$("#lgForm").hidden=!!mem||$("#rgForm").dataset.m!=="lg";
  if(mem){$("#rd-t").textContent="Hola, "+((ME.d.nombre||u.displayName||"").split(" ")[0]||"bienvenido");$("#rd-d").textContent="Tu cuenta está lista ("+u.email+"). Tu perfil y tus boletos se guardan con ella."}}
@@ -1136,10 +1160,10 @@ const ADMIN="comunicaciones@sehcog.org";
 async function paintOf(){const {auth,F,db}=await fb();const u=auth.currentUser;const adm=u&&u.email===ADMIN;$("#ofLogin").hidden=adm;$("#ofPanel").hidden=!adm;if(!adm)return;
  $("#ofList").innerHTML='<div class="card small">Cargando…</div>';
  const qs=await F.getDocs(F.collection(db,"users"));const rows=[];
- for(const d of qs.docs){const x=d.data();if(!x.clave)continue;const c=await F.getDoc(F.doc(db,"cred",x.clave));rows.push({uid:d.id,x,c:c.exists()?c.data():null})}
+ for(const d of qs.docs){const x=d.data();if(!x.clave)continue;const c=await F.getDoc(F.doc(db,"cred",x.clave));const pv=await F.getDoc(F.doc(db,"privado",x.clave)).catch(()=>null);rows.push({uid:d.id,x,c:c.exists()?c.data():null,p:pv&&pv.exists()?pv.data():null})}
  rows.sort((a,b)=>(a.x.aprobado===true)-(b.x.aprobado===true));
  $("#of-sum").textContent=`${rows.filter(r=>r.x.aprobado!==true).length} por aprobar · ${rows.filter(r=>r.x.aprobado===true).length} aprobados`;
- $("#ofList").innerHTML=rows.length?rows.map(r=>`<div class="card"><b>${esc(r.c?r.c.n+" "+r.c.a:"(credencial no encontrada)")}</b><div class="small">${esc(r.c?r.c.r+(r.c.i?" · "+r.c.i:""):"")}</div><div class="small">${r.x.aprobado===true?"Aprobado":"Pendiente"}</div><div class="guide2">${r.x.aprobado===true?`<button class="btn line" data-of="no" data-u="${r.uid}">Quitar acceso</button>`:`<button class="btn gold" data-of="si" data-u="${r.uid}">Aprobar</button>`}<button class="btn line" data-of="lib" data-u="${r.uid}" data-k="${r.x.clave}">Liberar credencial</button></div></div>`).join(""):'<div class="card small">Nadie ha pedido acceso todavía.</div>';
+ $("#ofList").innerHTML=rows.length?rows.map(r=>`<div class="card"><b>${esc(r.c?r.c.n+" "+r.c.a:"(credencial no encontrada)")}</b><div class="small">${esc(r.c?r.c.r+(r.c.i?" · "+r.c.i:""):"")}</div><div class="small">Cuenta: ${esc(r.x.mail||"sin contraseña todavía")}</div><div class="small">Correo en CDM+: ${esc(r.p&&r.p.email||"no hay")}${r.x.mail&&r.p&&r.p.email?(r.x.mail.toLowerCase()===r.p.email.toLowerCase()?" · <b style=\"color:#1f7a3a\">coincide</b>":" · <b style=\"color:#b3261e\">no coincide, verifica antes de aprobar</b>"):""}</div><div class="small">${r.x.aprobado===true?"Aprobado":"Pendiente"}</div><div class="guide2">${r.x.aprobado===true?`<button class="btn line" data-of="no" data-u="${r.uid}">Quitar acceso</button>`:`<button class="btn gold" data-of="si" data-u="${r.uid}">Aprobar</button>`}<button class="btn line" data-of="lib" data-u="${r.uid}" data-k="${r.x.clave}">Liberar credencial</button></div></div>`).join(""):'<div class="card small">Nadie ha pedido acceso todavía.</div>';
  $("#ofList").querySelectorAll("[data-of]").forEach(b=>b.onclick=async()=>{b.disabled=true;const ref=F.doc(db,"users",b.dataset.u);
   if(b.dataset.of==="si")await F.updateDoc(ref,{aprobado:true});else if(b.dataset.of==="no")await F.updateDoc(ref,{aprobado:false});
   else{await F.deleteDoc(F.doc(db,"claims",b.dataset.k));await F.updateDoc(ref,{clave:F.deleteField(),aprobado:false})}
